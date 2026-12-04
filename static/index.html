@@ -6,7 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="/static/modules/intelligence-quality.js?v=20261017-2"></script>
     <title>Deepsee - 深瞳：全面洞察自己的消息流管理引擎</title>
-    <link rel="icon" type="image/webp" href="/static/assets/deepsee-brand-logo.webp">
+    <link id="brandFavicon" rel="icon" type="image/png"
+          href="/static/assets/deepsee-one-eye-light.png?v=20261204"
+          data-light-href="/static/assets/deepsee-one-eye-light.png?v=20261204"
+          data-dark-href="/static/assets/deepsee-one-eye-dark.png?v=20261204">
     <!-- ECharts: 用于仪表盘可视化（包含词云扩展） -->
     <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud@2/dist/echarts-wordcloud.min.js"></script>
@@ -205,90 +208,46 @@
         .brand-badge {
             display: inline-flex;
             align-items: center;
-            gap: 0;
-            padding: 0;
-            border-radius: 10px;
-            border: 1px solid color-mix(in srgb, var(--brand-blue) 18%, var(--border-color));
+            border-radius: 8px;
             background: #fff;
-            box-shadow: var(--shadow-sm);
             overflow: hidden;
         }
-        .lemon-logo {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: auto;
-            height: 36px;
-            border-radius: 10px;
-            background: transparent;
-            border: none;
-            box-shadow: none;
-            overflow: hidden;
-        }
-        .lemon-logo img {
+        body.theme-hacker .brand-badge { background: #0d090b; }
+        .brand-logo {
             display: block;
-            width: auto;
-            height: 100%;
-            object-fit: contain;
+            width: 36px;
+            height: 36px;
         }
         .brand-name {
-            position: relative;
-            font-family: "Avenir Next", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-            font-size: 34px;
-            font-weight: 1000;
-            letter-spacing: 0;
+            font-family: Inter, "Avenir Next", "Segoe UI", sans-serif;
+            font-size: 30px;
+            font-weight: 750;
+            letter-spacing: -.045em;
             line-height: 1;
-            color: #0a84ff;
-            background: none;
-            -webkit-background-clip: initial;
-            background-clip: initial;
-            -webkit-text-stroke: .45px #000;
-            text-shadow: .2px 0 0 #0a84ff, 0 .2px 0 #0a84ff;
-            text-decoration: underline;
-            text-decoration-thickness: 2px;
-            text-underline-offset: 5px;
-            transform: scaleX(1.04);
-            transform-origin: left center;
-        }
-        .brand-name::after {
-            content: '';
-            position: absolute;
-            left: .08em;
-            right: .12em;
-            bottom: -4px;
-            height: 2px;
-            border-radius: 999px;
-            background: transparent;
-            opacity: 0;
+            color: #821b30;
         }
         .brand-sub {
             display: inline-flex;
+            font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
             align-items: baseline;
             gap: 3px;
-            font-size: 15px;
-            font-weight: 800;
-            letter-spacing: -.01em;
-            color: #000;
-            line-height: 1.1;
-            align-self: flex-end;
-            padding-bottom: 2px;
-            margin-left: 18px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #821b30;
+            line-height: 1.2;
+            margin-left: 9px;
         }
         .brand-tagline {
             font-size: 13px;
-            font-weight: 650;
-            color: #000;
-            letter-spacing: 0;
+            font-weight: 500;
+            color: var(--text-muted);
         }
         .brand-soft-letter {
-            color: #b8bec8;
-            -webkit-text-stroke: 0;
-            text-shadow: none;
-            text-decoration: underline;
-            text-decoration-color: #b8bec8;
+            color: #656565;
         }
-        body.theme-hacker .brand-name { color: #f8fafc; background: none; -webkit-background-clip: initial; background-clip: initial; }
-        body.theme-hacker .brand-tagline { color: #94a3b8; }
+        body.theme-hacker .brand-name,
+        body.theme-hacker .brand-sub { color: #e06a7d; }
+        body.theme-hacker .brand-soft-letter { color: #a5a5a5; }
 
         .header-stats {
             display: flex;
@@ -8069,9 +8028,7 @@
             <div class="progress"><div class="bar" id="globalProgressBar"></div></div>
 		            <h1 aria-label="Deepsee，深瞳：全领域个人信息流 API 平台，支持 Agent 接入">
 		                <span class="brand-badge">
-		                    <span class="lemon-logo" aria-hidden="true">
-		                        <img src="/static/assets/deepsee-brand-logo.webp" alt="Deepsee 深瞳 Logo">
-		                    </span>
+		                    <img class="brand-logo" src="/static/assets/deepsee-one-eye-light.png?v=20261204" alt="" width="36" height="36">
 		                </span>
 		                <span class="brand-name">Deepsee<span class="brand-soft-letter">k</span></span>
 		                <span class="brand-sub">深瞳：<span class="brand-tagline">Agent 可接入的全领域个人信息流 API 平台</span></span>
@@ -20198,6 +20155,16 @@
         document.addEventListener('DOMContentLoaded', function(){
             try{
                 const btn = document.getElementById('themeToggle');
+                const brandFavicon = document.getElementById('brandFavicon');
+                const brandLogo = document.querySelector('.header .brand-logo');
+                const lightLogo = brandFavicon.dataset.lightHref;
+                const darkLogo = brandFavicon.dataset.darkHref;
+                const syncBrandTheme = () => {
+                    const logo = document.body.classList.contains('theme-hacker') ? darkLogo : lightLogo;
+                    brandFavicon.setAttribute('href', logo);
+                    brandLogo.setAttribute('src', logo);
+                };
+                window.addEventListener('newma:themechange', syncBrandTheme);
                 const normalize = (mode)=>{
                     if (!mode) return '';
                     if (mode === 'hacker') return 'dark'; // backward-compat
@@ -20207,6 +20174,7 @@
                     const m = normalize(mode);
                     const isDark = m === 'dark';
                     document.body.classList.toggle('theme-hacker', isDark);
+                    syncBrandTheme();
                     localStorage.setItem('theme', isDark ? 'dark' : 'light');
                     applyThemeToggleMarkup(btn, isDark);
                     // theme 变化后刷新一次数据看板（Plotly 颜色/背景需要重绘）
@@ -25918,9 +25886,9 @@ function decoratePosterBody(body){
     });
     body.querySelectorAll('table').forEach(t => t.classList.add('dl-table'));
 }
-function buildDrLemonLogoSvg(){
-    return `
-<img src="/static/assets/dr-lemon-logo.png" aria-hidden="true" class="dl-logo-img" alt="Deepsee Logo" />`;
+function buildReportBrandLogo(){
+    const logo = document.getElementById('brandFavicon').dataset.lightHref;
+    return `<img src="${logo}" width="116" height="116" alt="Deepsee 深瞳" />`;
 }
 function buildOnepageSectionNode(section, idx){
     const esc = (v)=> (typeof escapeHtml === 'function') ? escapeHtml(String(v ?? '')) : String(v ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -26022,7 +25990,7 @@ function buildExportPosterWrapper(cards, opts = {}){
           <h1>${onepage?.hero_title ? escapeHtml(String(onepage.hero_title)) : title}</h1>
           <p>${onepage?.hero_subtitle ? escapeHtml(String(onepage.hero_subtitle)) : '基于微信、邮件、会议、新闻、自媒体、公众号与联系人评分的二次归纳。'}</p>
         </div>
-        <div class="op-logo"><span>AI</span><small>One<br>Pager</small></div>
+        <div class="op-logo">${buildReportBrandLogo()}</div>
       </header>
       <div class="op-summary-band">
         <div><span>周期</span><strong>${escapeHtml(period)}</strong></div>
@@ -26066,8 +26034,6 @@ function buildExportPosterWrapper(cards, opts = {}){
       [data-export-capture="1"] .op-hero h1 { margin:8px 0 10px; font-size:48px; line-height:1.04; letter-spacing:-.04em; max-width:820px; }
       [data-export-capture="1"] .op-hero p { margin:0; font-size:17px; line-height:1.45; max-width:760px; opacity:.92; }
       [data-export-capture="1"] .op-logo { width:142px; height:142px; border-radius:999px; background:#fff; color:#082968; display:flex; flex-direction:column; align-items:center; justify-content:center; border:10px solid #c7eef5; box-shadow:0 8px 22px rgba(0,0,0,.18); flex:0 0 auto; }
-      [data-export-capture="1"] .op-logo span { font-size:38px; font-weight:950; }
-      [data-export-capture="1"] .op-logo small { font-size:14px; font-weight:900; text-align:center; line-height:1.05; }
       [data-export-capture="1"] .op-summary-band { margin:0 -26px 16px; padding:10px 30px; display:grid; grid-template-columns:repeat(4,1fr); gap:12px; background:#d5f4f8; }
       [data-export-capture="1"] .op-red .op-summary-band { background:#ffe0b8; }
       [data-export-capture="1"] .op-summary-band div { display:flex; align-items:center; gap:8px; min-width:0; }
